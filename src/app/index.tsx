@@ -1,98 +1,85 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import page from './css';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+import { useRouter } from 'expo-router';
+
+
+export default function Index() {
+  const router = useRouter();
+  
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+
+    <SafeAreaProvider>
+      <View style = {page.statusBar}>
+        <Text style = {page.header}>Helping Hands</Text>
+      </View>
+   <View style={ page.container}>
+
+      <Text style = {page.Seitentitel}>Gesuche & Angebote</Text>
+      <Text>Entedecken Sie, wie Sie helfen können oder Hilfe finden!</Text>
+      <Pressable> 
+        <Text style={[page.neueAnzeigeButton] }>+    Neue Anzeige</Text>
+      </Pressable>
+      <TextInput
+        placeholder="Suchen Sie nach Titel, Beschreibung oder Kategorie..."
+        style={page.inputBox}
+      />
+
+      <View style={[page.kategorieBar,{flexDirection:'row'}]}>
+       <Pressable>
+        <Text style={page.kategorieButton}>Alle</Text>
+      </Pressable>
+       <Pressable>
+        <Text style={page.kategorieButton}>Gesuche</Text>
+      </Pressable>
+       <Pressable>
+        <Text style={page.kategorieButton}>Angebote</Text>
+      </Pressable>
+      
+       </View>
+      <ScrollView style={page.scrollViewContainer}>
+       
+        <View style={page.postContainer}>
+          <Text style={page.postContainerTags}> Tag</Text>
+          <Text style={page.postContainerHeader}>Ein BeispielPost</Text>
+          <Text style={page.postContainerInfo}> von Gertrude</Text>
+          <Text>Hier steht ein cooler Text, der alle Infos enthält die man braucht.
+            so viele Infos, keiner hat bessere Infos als wir, einfach großartig diese infos.
+          </Text>
+        </View>
+        
+ <View style={page.postContainer}>
+          <Text style={page.postContainerTags}> Tag</Text>
+          <Text style={page.postContainerHeader}>Ein BeispielPost</Text>
+          <Text style={page.postContainerInfo}> von Gertrude</Text>
+          <Text>Hier steht ein cooler Text, der alle Infos enthält die man braucht.
+            so viele Infos, keiner hat bessere Infos als wir, einfach großartig diese infos.
+          </Text>
+        </View>
+
+         <View style={page.postContainer}>
+          <Text style={page.postContainerTags}> Tag</Text>
+          <Text style={page.postContainerHeader}>Ein BeispielPost</Text>
+          <Text style={page.postContainerInfo}> von Gertrude</Text>
+          <Text>Hier steht ein cooler Text, der alle Infos enthält die man braucht.
+            so viele Infos, keiner hat bessere Infos als wir, einfach großartig diese infos.
+          </Text>
+        </View>  
+      </ScrollView>
+    </View>
+    
+    <View style = {[page.HomeBar]} accessibilityRole={'toolbar'}>
+      <SafeAreaView style = {{flexDirection: 'row'}}>
+      <Pressable style={page.buttonHome} onPress={() => router.push('/')}><Text >Home</Text></Pressable>
+      <Pressable style={page.buttonInserate} onPress={() => router.push('/inserate')}><Text >Inserate</Text></Pressable>
+      <Pressable style={page.buttonAdd}><Text >ADD</Text></Pressable>
+      <Pressable style={page.buttonChat}><Text >Chat</Text></Pressable>
+      <Pressable style={page.buttonProfil}><Text >Profil</Text></Pressable>
+     </SafeAreaView>
+      
+      </View>
+    </SafeAreaProvider>
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
